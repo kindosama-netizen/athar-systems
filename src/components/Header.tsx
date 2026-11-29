@@ -12,21 +12,21 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--athar-gray-light)] bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+    <header className="sticky top-0 z-50 border-b border-[var(--athar-gray-light)] bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between px-5 md:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {nav.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-[family-name:var(--font-manrope)] text-sm font-semibold transition-colors ${
+                className={`rounded-md px-3 py-2 font-[family-name:var(--font-manrope)] text-sm font-semibold transition-colors ${
                   active
-                    ? "text-[var(--athar-teal)]"
-                    : "text-[var(--athar-gray)] hover:text-[var(--athar-black)]"
+                    ? "bg-[var(--athar-off)] text-[var(--athar-teal)]"
+                    : "text-[var(--athar-gray)] hover:bg-[var(--athar-off)] hover:text-[var(--athar-black)]"
                 }`}
               >
                 {item.label}

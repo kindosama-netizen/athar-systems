@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
-import { Section, SectionHeader } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Section } from "@/components/Section";
 import { projects } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,58 +13,31 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <Section className="border-b border-[var(--athar-gray-light)] !pb-12">
-        <SectionHeader
-          eyebrow="Projects"
-          title="Work that moved operations forward."
-          text="Live websites and business systems delivered for companies in Jordan and beyond."
-        />
-      </Section>
+      <PageHero
+        eyebrow="Projects"
+        title="Work that moved operations forward."
+        arabic="مشاريع حقيقية بروابط مباشرة."
+        text="Live websites and business systems delivered for companies in Jordan and beyond."
+      />
 
-      <Section className="!pt-8">
-        <div className="grid gap-4">
+      <Section className="!pt-12">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <article
-              key={project.name}
-              className="grid gap-4 border border-[var(--athar-gray-light)] p-6 transition-colors hover:border-[var(--athar-black)] md:grid-cols-[80px_1fr_1.3fr_auto] md:items-center md:p-8"
-            >
-              <p className="font-[family-name:var(--font-manrope)] text-sm font-bold text-[var(--athar-gray)]">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div>
-                <p className="font-[family-name:var(--font-manrope)] text-xs font-bold tracking-[0.12em] text-[var(--athar-teal)] uppercase">
-                  {project.sector}
-                </p>
-                <h2 className="mt-2 font-[family-name:var(--font-manrope)] text-xl font-bold">
-                  {project.name}
-                </h2>
-              </div>
-              <p className="text-sm leading-6 text-[var(--athar-gray)] md:text-base">
-                {project.result}
-              </p>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center self-start rounded-[var(--radius-sm)] border border-[var(--athar-gray-light)] px-4 py-2.5 font-[family-name:var(--font-manrope)] text-sm font-semibold text-[var(--athar-black)] transition-colors hover:border-[var(--athar-black)] md:self-center"
-              >
-                View live
-              </a>
-            </article>
+            <ProjectCard key={project.name} {...project} index={index} />
           ))}
         </div>
 
-        <div className="mt-12 max-w-xl">
-          <h3 className="font-[family-name:var(--font-manrope)] text-2xl font-bold">
-            Want similar clarity for your business?
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-[var(--athar-gray)]">
-            Share your current challenge and we will map a practical path — website,
-            system, or product.
-          </p>
-          <div className="mt-6">
-            <Button href="/contact">Book an intro call</Button>
+        <div className="mt-14 grid gap-6 border border-[var(--athar-gray-light)] bg-[var(--athar-off)] p-8 md:grid-cols-[1.2fr_auto] md:items-center">
+          <div>
+            <h3 className="font-[family-name:var(--font-manrope)] text-2xl font-bold">
+              Want similar clarity for your business?
+            </h3>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--athar-gray)]">
+              Share your current challenge and we will map a practical path — website,
+              system, or product.
+            </p>
           </div>
+          <Button href="/contact">Book an intro call</Button>
         </div>
       </Section>
     </>

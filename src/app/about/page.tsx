@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeader } from "@/components/Section";
 import { principles, site } from "@/lib/site";
 
@@ -30,22 +31,22 @@ const steps = [
 export default function AboutPage() {
   return (
     <>
-      <Section className="border-b border-[var(--athar-gray-light)] !pb-12">
-        <SectionHeader
-          eyebrow="About"
-          title="A systems company built around impact."
-          text="Athar Systems is an online company based in Jordan. We help businesses turn digital presence and operations into reliable growth infrastructure."
-        />
-        <p className="font-ar max-w-2xl text-lg text-[var(--athar-black)]">
-          {site.nameAr} — {site.taglineAr}
-        </p>
-      </Section>
+      <PageHero
+        eyebrow="About"
+        title="A systems company built around impact."
+        arabic={`${site.nameAr} — ${site.taglineAr}`}
+        text="Athar Systems is an online company based in Jordan. We help businesses turn digital presence and operations into reliable growth infrastructure."
+      />
 
       <Section className="!pt-12">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {principles.map((item) => (
-            <article key={item.title} className="border-t border-[var(--athar-black)] pt-5">
-              <h2 className="font-[family-name:var(--font-manrope)] text-xl font-bold">
+            <article
+              key={item.title}
+              className="border border-[var(--athar-gray-light)] bg-[var(--athar-off)] p-6"
+            >
+              <div className="h-1 w-10 bg-[var(--athar-teal)]" />
+              <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-xl font-bold">
                 {item.title}
               </h2>
               <p className="mt-3 text-sm leading-6 text-[var(--athar-gray)]">{item.text}</p>
@@ -78,18 +79,18 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <div className="max-w-2xl">
-          <h2 className="font-[family-name:var(--font-manrope)] text-3xl font-bold tracking-[-0.03em]">
-            Online from Jordan. Built for businesses that want clarity.
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-[var(--athar-gray)]">
-            We work remotely with founders and operators who need digital systems that
-            are practical, maintainable, and ready to scale — from first website to full
-            operational stack.
-          </p>
-          <div className="mt-8">
-            <Button href="/contact">Work with Athar Systems</Button>
+        <div className="grid gap-8 border border-[var(--athar-gray-light)] p-8 md:grid-cols-[1.3fr_auto] md:items-center">
+          <div>
+            <h2 className="font-[family-name:var(--font-manrope)] text-3xl font-bold tracking-[-0.03em]">
+              Online from Jordan. Built for businesses that want clarity.
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[var(--athar-gray)]">
+              We work remotely with founders and operators who need digital systems that
+              are practical, maintainable, and ready to scale — from first website to full
+              operational stack.
+            </p>
           </div>
+          <Button href="/contact">Work with Athar Systems</Button>
         </div>
       </Section>
     </>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
-import { Section, SectionHeader } from "@/components/Section";
+import { PageHero } from "@/components/PageHero";
+import { Section } from "@/components/Section";
 import { solutions } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -35,30 +36,32 @@ const details = [
 export default function SolutionsPage() {
   return (
     <>
-      <Section className="border-b border-[var(--athar-gray-light)] !pb-12">
-        <SectionHeader
-          eyebrow="Solutions"
-          title="Systems for every stage of growth."
-          text="Whether you need presence, operations, or custom software — we design for impact, not complexity."
-        />
-        <div className="flex flex-wrap gap-2">
+      <PageHero
+        eyebrow="Solutions"
+        title="Systems for every stage of growth."
+        arabic="حلول عملية لكل مرحلة من نمو عملك."
+        text="Whether you need presence, operations, or custom software — we design for impact, not complexity."
+      />
+
+      <section className="border-b border-[var(--athar-gray-light)] bg-[var(--athar-off)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-5 py-5 md:px-8">
           {solutions.map((item) => (
             <span
               key={item.title}
-              className="border border-[var(--athar-gray-light)] px-3 py-1.5 font-[family-name:var(--font-manrope)] text-xs font-semibold tracking-[0.08em] uppercase text-[var(--athar-gray)]"
+              className="border border-[var(--athar-gray-light)] bg-white px-3 py-1.5 font-[family-name:var(--font-manrope)] text-xs font-semibold tracking-[0.08em] uppercase text-[var(--athar-gray)]"
             >
               {item.title}
             </span>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section className="!pt-10">
-        <div className="space-y-10">
+      <Section className="!pt-12">
+        <div className="space-y-6">
           {details.map((item, index) => (
             <article
               key={item.title}
-              className="grid gap-6 border-t border-[var(--athar-gray-light)] pt-10 md:grid-cols-[1fr_1fr]"
+              className="grid gap-6 border border-[var(--athar-gray-light)] bg-white p-6 md:grid-cols-[1fr_1fr] md:p-8"
             >
               <div>
                 <p className="font-[family-name:var(--font-manrope)] text-xs font-bold tracking-[0.14em] text-[var(--athar-teal)] uppercase">
@@ -86,7 +89,7 @@ export default function SolutionsPage() {
           ))}
         </div>
 
-        <div className="mt-14">
+        <div className="mt-12">
           <Button href="/contact">Discuss your solution</Button>
         </div>
       </Section>

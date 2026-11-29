@@ -32,7 +32,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="border border-[var(--athar-gray-light)] bg-white p-6 md:p-8"
+      className="border border-[var(--athar-gray-light)] bg-white p-6 shadow-[0_20px_50px_-40px_rgba(10,10,10,0.35)] md:p-8"
     >
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Name" name="name" required />

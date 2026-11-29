@@ -18,19 +18,23 @@ export function SectionHeader({
   eyebrow,
   title,
   text,
+  align = "left",
 }: {
   eyebrow?: string;
   title: string;
   text?: string;
+  align?: "left" | "center";
 }) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <div
+      className={`mb-10 max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}
+    >
       {eyebrow ? (
-        <p className="mb-3 font-[family-name:var(--font-manrope)] text-xs font-700 tracking-[0.16em] text-[var(--athar-teal)] uppercase">
+        <p className="mb-3 font-[family-name:var(--font-manrope)] text-xs font-bold tracking-[0.16em] text-[var(--athar-teal)] uppercase">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-[family-name:var(--font-manrope)] text-3xl font-700 tracking-[-0.03em] text-[var(--athar-black)] md:text-4xl">
+      <h2 className="font-[family-name:var(--font-manrope)] text-3xl font-bold tracking-[-0.03em] text-[var(--athar-black)] md:text-4xl">
         {title}
       </h2>
       {text ? (
